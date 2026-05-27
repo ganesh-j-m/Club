@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Katta Clubs - Institutional Integration Ecosystem</title>
+    <link rel="shortcut icon" href="ck-png.webp" type="image/x-icon">
+    <!-- Bootstrap 5.3.2 & FontAwesome -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+            overflow-x: hidden;
+        }
+
+        /* 👑 Top Official Logo Banner */
+        .top-custom-banner-container {
+            width: 100%;
+            background-color: #242933;
+            padding: 12px 0;
+            margin: 0;
+            border-bottom: 2px solid #1e293b;
+        }
+
+        .top-custom-banner-img {
+            width: 100%;
+            height: auto;
+            max-height: 220px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* 🌌 Premium Immersive Hero Section */
+        .hero-section {
+            position: relative;
+            background-image: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.9) 100%), url('ck-hero-bg.webp');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            padding: 5.5rem 1rem;
+            border-bottom: 4px solid #3b82f6;
+        }
+
+        /* 📸 Symmetrical Branding Layout Controller */
+        .branding-container {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto 2.5rem auto;
+            gap: 15px;
+        }
+
+        .logo-wrapper {
+            flex-shrink: 0;
+        }
+
+        .hero-logo-img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            background-color: #ffffff;
+            border-radius: 50%;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .hero-logo-img:hover {
+            transform: scale(1.05);
+        }
+
+        @media (min-width: 576px) {
+            .hero-logo-img {
+                width: 85px;
+                height: 85px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .hero-logo-img {
+                width: 110px;
+                height: 110px;
+            }
+        }
+
+        /* 🏛️ Glassmorphic Central Government Badge */
+        .badge-wrapper {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .gov-badge {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 50px;
+            color: #ffffff;
+            font-weight: 600;
+            line-height: 1.5;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 10px 16px;
+            font-size: 0.65rem;
+            text-align: center;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+        }
+
+        @media (min-width: 576px) {
+            .gov-badge {
+                font-size: 0.75rem;
+                padding: 12px 20px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .gov-badge {
+                font-size: 0.82rem;
+                padding: 14px 28px;
+            }
+        }
+
+        /* 💎 Feature Cards Design Framework */
+        .feature-card {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 16px;
+            background-color: #ffffff;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 35px rgba(15, 23, 42, 0.08);
+        }
+
+        /* 🖼️ Premium Media Placeholders */
+        .photo-placeholder-box {
+            background-color: #e2e8f0;
+            height: 240px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            overflow: hidden;
+            width: 100%;
+            position: relative;
+        }
+
+        @media (min-width: 576px) {
+            .photo-placeholder-box {
+                height: 290px;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .photo-placeholder-box {
+                height: 340px;
+            }
+        }
+
+        .photo-placeholder-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .responsive-title {
+            font-size: calc(1.6rem + 1.2vw);
+            line-height: 1.2;
+            font-weight: 800;
+        }
+
+        /* 🌊 Custom Clean Bootstrap Footer Styling (Replacing Tailwind Mixes) */
+        .custom-footer {
+            background: linear-gradient(180deg, #6baad6 0%, #4e8bb7 100%);
+            color: #ffffff;
+            position: relative;
+            padding-top: 5rem;
+            padding-bottom: 0;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+
+        .footer-angle-overlay {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 100px;
+            background: rgba(61, 108, 143, 0.4);
+            transform: skewY(-2deg);
+            transform-origin: bottom right;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .footer-content {
+            position: relative;
+            z-index: 10;
+            padding-bottom: 3.5rem;
+        }
+
+        .footer-logo-img {
+            height: 50px;
+            width: 50px;
+            object-fit: contain;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            padding: 4px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .footer-heading {
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.25rem;
+            display: inline-block;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: rgba(241, 245, 249, 0.85);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s ease, transform 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .footer-links a:hover {
+            color: #ffffff;
+            transform: translateX(4px);
+        }
+
+        .footer-icon-wrapper {
+            background: rgba(255, 255, 255, 0.15);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: #ffffff;
+            transition: background 0.2s ease;
+        }
+
+        .footer-info-text {
+            color: rgba(241, 245, 249, 0.85);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .bottom-bar {
+            position: relative;
+            z-index: 10;
+            background-color: #355f7e;
+            color: rgba(219, 234, 254, 0.8);
+            padding: 1.25rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+
+        .social-btn {
+            width: 34px;
+            height: 34px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .social-btn:hover {
+            background: #ffffff;
+            color: #355f7e;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 🧭 Sticky Luxury Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm py-2 py-lg-3">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center fw-bold text-primary gap-2" href="#">
+                <img src="ck-png.webp" alt="Navbar Brand Logo" class="rounded border flex-shrink-0"
+                    style="width: 42px; height: 42px; object-fit: contain; background-color: #f1f5f9;">
+                <span class="text-wrap tracking-tight"
+                    style="font-size: 0.9rem; max-width: 200px; display: inline-block; letter-spacing: 0.02em;">CAREER
+                    KATTA CLUBS</span>
+            </a>
+            <button class="navbar-toggler border-0 shadow-none p-1" type="button" data-bs-toggle="collapse"
+                data-bs-target="#coeNavbar">
+                <span class="navbar-toggler-icon" style="width: 1.3rem; height: 1.3rem;"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="coeNavbar">
+                <ul class="navbar-nav gap-2 mt-3 mt-lg-0 text-start">
+                    <li class="nav-item"><a class="nav-link active fw-semibold text-primary" href="#">Home</a></li>
+                    <li class="nav-item"><a class="nav-link fw-medium" href="#core-framework">Core Blueprint</a></li>
+                    <li class="nav-item"><a class="nav-link fw-medium" href="#club-pillars">Specialized Clubs</a></li>
+                    <li class="nav-item"><a class="nav-link fw-medium" href="#impact-outcomes">Impact Outcomes</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 🌌 Immersive Hero Section Header -->
+    <header class="hero-section text-white text-center d-flex align-items-center">
+        <div class="container px-2">
+
+            <!-- Symmetrical Flex Grid Container -->
+            <div class="branding-container">
+                <!-- Left Logo -->
+                <div class="logo-wrapper">
+                    <img src="hedm.webp" alt="HED Logo" class="hero-logo-img">
+                </div>
+
+                <!-- Center Badge Structure -->
+                <div class="badge-wrapper">
+                    <div class="gov-badge">
+                        Higher & Technical Education Department Govt. of Maharashtra & MITSC
+                    </div>
+                </div>
+
+                <!-- Right Logo -->
+                <div class="logo-wrapper">
+                    <img src="mitsc-png.png" alt="MITSC Logo" class="hero-logo-img">
+                </div>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-12 col-sm-10 col-lg-8">
+                    <h1 class="responsive-title mb-3 px-1">Clubs</h1>
+                    <p class="text-light mx-auto mb-0 px-2"
+                        style="font-weight: 300; font-size: calc(0.92rem + 0.15vw); opacity: 0.92; max-width: 760px; line-height: 1.6;">
+                        A combined system engineered across state collegiate networks to balance critical vocational
+                        tracking metrics with structured, world-class emotional intelligence frameworks.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- 🏛️ Core Blueprint Ecosystem Section -->
+    <section id="core-framework" class="container py-5 my-3">
+        <div class="row align-items-center g-4 g-lg-5">
+            <div class="col-lg-6 order-2 order-lg-1">
+                <span class="text-primary fw-bold text-uppercase tracking-wider small d-block mb-2"
+                    style="letter-spacing: 0.08em;">Ecosystem Foundation</span>
+                <h2 class="fw-extrabold text-dark tracking-tight mb-4"
+                    style="font-size: calc(1.4rem + 0.5vw); font-weight: 800;">Holistic Student Enhancement Paradigm
+                </h2>
+
+                <div class="d-flex gap-3 mb-4">
+                    <div class="text-primary mt-1 flex-shrink-0"><i class="fa-solid fa-circle-check fs-5"></i></div>
+                    <div>
+                        <h5 class="fw-bold text-dark mb-1" style="font-size: 1.1rem;">Continuous Growth Environments
+                        </h5>
+                        <p class="text-secondary mb-0" style="font-size: 0.92rem; line-height: 1.5;">The initiative
+                            redefines typical campus upskilling pipelines by creating localized hubs that systematically
+                            embed professional readiness, leadership parameters, and wellness milestones into student
+                            routines.</p>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-3 mb-4">
+                    <div class="text-primary mt-1 flex-shrink-0"><i class="fa-solid fa-circle-check fs-5"></i></div>
+                    <div>
+                        <h5 class="fw-bold text-dark mb-1" style="font-size: 1.1rem;">Transitioning Logic to Practice
+                        </h5>
+                        <p class="text-secondary mb-0" style="font-size: 0.92rem; line-height: 1.5;">Moving past passive
+                            academic instruction models, these hubs utilize active experiential roleplay setups where
+                            students manage micro-budgets and coordinate real institutional workloads.</p>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-3">
+                    <div class="text-primary mt-1 flex-shrink-0"><i class="fa-solid fa-circle-check fs-5"></i></div>
+                    <div>
+                        <h5 class="fw-bold text-dark mb-1" style="font-size: 1.1rem;">Unified Resource Access</h5>
+                        <p class="text-secondary mb-0" style="font-size: 0.92rem; line-height: 1.5;">Bridging access
+                            divides across the state by distributing high-tier global guidance resources evenly into
+                            remote rural and metropolitan tier-3 colleges.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6 order-1 order-lg-2 mb-3 mb-lg-0">
+                <div class="photo-placeholder-box shadow-sm border">
+                    <img src="" alt="Applied Learning Concept Asset">
+                </div>
+                <div class="text-muted small text-center mt-2 fst-italic">Applied Learning Framework Presentation
+                    Reference Placeholder</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 💎 Specialized Infrastructure Core Pillars Section -->
+    <section id="club-pillars" class="bg-light py-5 border-top border-bottom border-secondary-subtle">
+        <div class="container py-3">
+            <div class="text-center mx-auto mb-5" style="max-width: 620px;">
+                <span
+                    class="badge bg-primary bg-opacity-10 text-primary rounded-pill px-3 py-2 fw-bold text-uppercase mb-2"
+                    style="font-size: 0.72rem; letter-spacing: 0.05em;">Specialized Infrastructure</span>
+                <h2 class="fw-extrabold text-dark tracking-tight mt-1"
+                    style="font-size: calc(1.4rem + 0.5vw); font-weight: 800;">The Three Functional Core Pillars</h2>
+                <p class="text-muted px-3 mt-2" style="font-size: 0.92rem;">A synchronized triad designed to cultivate
+                    comprehensive mental stability, sharp financial literacy, and active enterprise governance skills.
+                </p>
+            </div>
+
+            <div class="row g-4 justify-content-center px-1">
+                <!-- Pillar 1 -->
+                <div class="col-sm-10 col-md-6 col-lg-4">
+                    <div class="card feature-card p-4 h-100 shadow-sm text-center border-0">
+                        <div class="text-primary mb-3"><i class="fa-solid fa-brain display-5"></i></div>
+                        <h4 class="fw-bold text-dark">The EQ Club</h4>
+                        <span
+                            class="badge bg-secondary-subtle text-secondary my-2 mx-auto px-3 py-1.5 rounded-pill fw-semibold"
+                            style="font-size: 0.78rem;">International Collaboration</span>
+                        <p class="text-muted small mt-2 mb-0" style="line-height: 1.5;">Managed with **Six Seconds
+                            (USA)** and **Mithila Dalvi**. Operates precise pre- and post-assessments (180°C metric
+                            alignment values) to guide mental calibration and stress mapping models.</p>
+                    </div>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="col-sm-10 col-md-6 col-lg-4">
+                    <div
+                        class="card feature-card p-4 h-100 shadow-sm text-center border-0 border-top border-3 border-primary">
+                        <div class="text-success mb-3"><i class="fa-solid fa-chart-line display-5"></i></div>
+                        <h4 class="fw-bold text-dark">The Finance Club</h4>
+                        <span
+                            class="badge bg-success-subtle text-success my-2 mx-auto px-3 py-1.5 rounded-pill fw-semibold"
+                            style="font-size: 0.78rem;">Year-Round Literacy</span>
+                        <p class="text-muted small mt-2 mb-0" style="line-height: 1.5;">Provides comprehensive financial
+                            training tracks covering stock markets, equity evaluation metrics, wealth management
+                            frameworks, and proactive capital deployment strategies.</p>
+                    </div>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="col-sm-10 col-md-6 col-lg-4">
+                    <div class="card feature-card p-4 h-100 shadow-sm text-center border-0">
+                        <div class="text-info mb-3"><i class="fa-solid fa-briefcase display-5"></i></div>
+                        <h4 class="fw-bold text-dark">The Business Club</h4>
+                        <span
+                            class="badge bg-info bg-opacity-10 text-info my-2 mx-auto px-3 py-1.5 rounded-pill fw-semibold"
+                            style="font-size: 0.78rem;">Corporate Roleplay Lab</span>
+                        <p class="text-muted small mt-2 mb-0" style="line-height: 1.5;">Simulates exact enterprise
+                            environments where students actively step into leadership roles—including MD, CEO, CTO, and
+                            Finance Controller—to cement management habits.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🎯 Operational Impact Outcomes Section -->
+    <section id="impact-outcomes" class="container py-5 my-3">
+        <div class="text-center mx-auto mb-5" style="max-width: 650px;">
+            <span class="text-primary fw-bold text-uppercase tracking-wider small d-block mb-1"
+                style="letter-spacing: 0.08em;">Key Outcomes</span>
+            <h2 class="fw-extrabold text-dark tracking-tight"
+                style="font-size: calc(1.4rem + 0.5vw); font-weight: 800;">Projected Operational Impact</h2>
+            <p class="text-muted px-3 mt-2" style="font-size: 0.92rem;">Measurable milestones achieved by anchoring
+                statewide resources to active, accountable local college leadership teams.</p>
+        </div>
+
+        <div class="row g-4 justify-content-center px-1">
+            <!-- Outcome Card 1 -->
+            <div class="col-sm-10 col-md-6 col-lg-4">
+                <div class="card border-0 shadow-sm overflow-hidden h-100 bg-white" style="border-radius: 16px;">
+                    <div class="photo-placeholder-box rounded-0 border-bottom">
+                        <img src="" alt="Rural Empowerment Performance">
+                    </div>
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold text-dark mb-2" style="font-size: 1.1rem;">Eliminating Forced Migration</h5>
+                        <p class="text-secondary small m-0" style="line-height: 1.5;">Bringing elite corporate and civil
+                            service training materials straight to remote districts so candidates can build stable
+                            careers near home.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Outcome Card 2 -->
+            <div class="col-sm-10 col-md-6 col-lg-4">
+                <div class="card border-0 shadow-sm overflow-hidden h-100 bg-white" style="border-radius: 16px;">
+                    <div class="photo-placeholder-box rounded-0 border-bottom">
+                        <img src="" alt="Quality Metric Framework">
+                    </div>
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold text-dark mb-2" style="font-size: 1.1rem;">Quality Optimization</h5>
+                        <p class="text-secondary small m-0" style="line-height: 1.5;">Active administrative oversight
+                            from college principals and region coordinators aligns all spending directly with student
+                            success metrics.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Outcome Card 3 -->
+            <div class="col-sm-10 col-md-6 col-lg-4">
+                <div class="card border-0 shadow-sm overflow-hidden h-100 bg-white" style="border-radius: 16px;">
+                    <div class="photo-placeholder-box rounded-0 border-bottom">
+                        <img src="" alt="Regional Incubation Map">
+                    </div>
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold text-dark mb-2" style="font-size: 1.1rem;">Decentralized Incubation Hubs</h5>
+                        <p class="text-secondary small m-0" style="line-height: 1.5;">Pairing experiential management
+                            with seed capital assets lets campus clubs incubate sustainable micro-enterprises across
+                            regional zones.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 🌊 PREMIUM UTILITY FOOTER SECTION ==================== -->
+    <footer class="custom-footer">
+        <!-- Angled Styling Overlay Container -->
+        <div class="footer-angle-overlay"></div>
+
+        <div class="container footer-content">
+            <div class="row g-4">
+
+                <!-- Col 1: Logo & Brief Bio -->
+                <div class="col-12 col-md-6 col-lg-4 pe-lg-4">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <img src="ck-png.webp" alt="MITSC Logo" class="footer-logo-img">
+                        <span class="text-white h3 mb-0 fw-bold tracking-wide">MITSC</span>
+                    </div>
+                    <p class="text-white-50 small mb-4" style="line-height: 1.6;">
+                        Maharashtra Information Technology Support Center - Empowering digital transformation and
+                        innovation across Maharashtra.
+                    </p>
+                    <div class="pt-1">
+                        <a href="https://play.google.com/store" target="_blank"
+                            class="d-inline-block transition-transform transform">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
+                                alt="Get it on Google Play" style="height: 42px; width: auto;">
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Quick Links -->
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#introduction"><span class="opacity-50">›</span> About Us</a></li>
+                        <li><a href="#"><span class="opacity-50">›</span> Our Team</a></li>
+                        <li><a href="#"><span class="opacity-50">›</span> Recent Events</a></li>
+                        <li><a href="#"><span class="opacity-50">›</span> Courses</a></li>
+                        <li><a href="#"><span class="opacity-50">›</span> Get In Touch</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Explore -->
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h4 class="footer-heading">Explore</h4>
+                    <ul class="footer-links">
+                        <li><a href="#"><span class="opacity-50">›</span> Advisory Board</a></li>
+                        <li><a href="#"><span class="opacity-50">›</span> Downloads</a></li>
+                        <li><a href="#ecosystem"><span class="opacity-50">›</span> Career Katta</a></li>
+                        <li><a href="#"><span class="opacity-50">›</span> Gallery</a></li>
+                        <li><a href="#"><span class="opacity-50">›</span> Career Sansad</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Official Information -->
+                <div class="col-12 col-md-6 col-lg-4 ps-lg-4">
+                    <h4 class="footer-heading">Official Information</h4>
+                    <div class="d-flex flex-column gap-3">
+
+                        <!-- Address -->
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="footer-icon-wrapper">
+                                <i class="fa-solid fa-location-dot text-sm"></i>
+                            </div>
+                            <div class="footer-info-text">
+                                <strong class="d-block text-white mb-0.5">Address</strong>
+                                <span>Mahila Bank Basement, Khasbag Maidan, Kolhapur-416012</span>
+                            </div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="footer-icon-wrapper">
+                                <i class="fa-solid fa-envelope text-sm"></i>
+                            </div>
+                            <div class="footer-info-text">
+                                <strong class="d-block text-white mb-0.5">Email</strong>
+                                <a href="mailto:careerkatta365@gmail.com"
+                                    class="text-white-50 text-decoration-none transition-color">careerkatta365@gmail.com</a>
+                            </div>
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="footer-icon-wrapper">
+                                <i class="fa-solid fa-phone text-sm"></i>
+                            </div>
+                            <div class="footer-info-text">
+                                <strong class="d-block text-white mb-0.5">Phone</strong>
+                                <a href="tel:7507652555"
+                                    class="text-white-50 text-decoration-none transition-color tracking-wide">7507652555</a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Copyright Bar -->
+        <div class="bottom-bar">
+            <div class="container">
+                <div
+                    class="row align-items-center justify-content-between g-3 flex-column flex-sm-row text-center text-sm-start">
+                    <div class="col-auto">
+                        <p class="mb-0">© 2026 <strong class="text-white fw-semibold">MITSC</strong>. All rights
+                            reserved.</p>
+                    </div>
+                    <div class="col-auto">
+                        <div class="d-flex align-items-center gap-3 justify-content-center">
+                            <span class="small opacity-70 text-uppercase fw-medium d-none d-md-inline"
+                                style="font-size: 0.72rem; letter-spacing: 0.05em;">Follow Us:</span>
+                            <div class="d-flex gap-2">
+                                <a href="#" class="social-btn"><i class="fa-brands fa-facebook-f text-xs"></i></a>
+                                <a href="#" class="social-btn"><i class="fa-brands fa-x-twitter text-xs"></i></a>
+                                <a href="#" class="social-btn"><i class="fa-brands fa-instagram text-xs"></i></a>
+                                <a href="#" class="social-btn"><i class="fa-brands fa-linkedin-in text-xs"></i></a>
+                                <a href="#" class="social-btn"><i class="fa-brands fa-youtube text-xs"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
